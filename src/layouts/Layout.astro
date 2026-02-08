@@ -19,7 +19,7 @@
 
 		<!-- Open Graph / Facebook -->
 		<meta property="og:type" content="website" />
-		<meta property="og:url" content={Astro.url} />
+		<meta property="og:url" content="https://frameui.pages.dev" />
 		<meta property="og:title" content="Frame | Frontend Templates" />
 		<meta
 			property="og:description"
@@ -29,13 +29,27 @@
 
 		<!-- Twitter -->
 		<meta property="twitter:card" content="summary_large_image" />
-		<meta property="twitter:url" content={Astro.url} />
+		<meta property="twitter:url" content="https://frameui.pages.dev" />
 		<meta property="twitter:title" content="Frame | Frontend Templates" />
 		<meta
 			property="twitter:description"
 			content="A curated collection of minimalist frontend templates and UI experiments."
 		/>
 		<meta property="twitter:image" content="/appercu.png" />
+		<!-- Google tag (gtag.js) -->
+		<script
+			async
+			src="https://www.googletagmanager.com/gtag/js?id=G-GPX45BS4GS"
+		></script>
+		<script is:inline>
+			window.dataLayer = window.dataLayer || [];
+			function gtag() {
+				dataLayer.push(arguments);
+			}
+			gtag("js", new Date());
+
+			gtag("config", "G-GPX45BS4GS");
+		</script>
 	</head>
 	<body
 		class="bg-white text-zinc-900 antialiased selection:bg-black selection:text-white dark:bg-black dark:text-zinc-100 dark:selection:bg-white dark:selection:text-black"
