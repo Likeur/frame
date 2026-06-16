@@ -1,3 +1,6 @@
+---
+import Analytics from '@vercel/analytics/astro'
+---
 <!doctype html>
 <html lang="en">
 	<head>
@@ -55,6 +58,7 @@
 		class="bg-white text-zinc-900 antialiased selection:bg-black selection:text-white dark:bg-black dark:text-zinc-100 dark:selection:bg-white dark:selection:text-black"
 	>
 		<slot />
+		<Analytics />
 	</body>
 </html>
 

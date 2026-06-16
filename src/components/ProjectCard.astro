@@ -24,7 +24,7 @@ const {
 } = Astro.props;
 ---
 
-<article class="group flex flex-col gap-5">
+<article class="group flex flex-col gap-5 project-card" data-title={title.toLowerCase()} data-description={description.toLowerCase()} data-tags={tags.join(',').toLowerCase()} data-price={price?.toLowerCase() || ''}>
     <div
         class="relative aspect-16/10 w-full overflow-hidden rounded-lg bg-gray-100 dark:bg-zinc-800 ring-1 ring-zinc-900/5 dark:ring-white/10"
     >

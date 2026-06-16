@@ -50,13 +50,15 @@ const projects = [
 		price: "free",
 	},
 ];
+
+const allTags = ["All", ...new Set(projects.flatMap(p => p.tags || []))];
 ---
 
 <Layout>
-	<main class="min-h-screen lg:w-[80vw] mx-auto px-6 py-24 md:py-32">
+	<main class="min-h-screen lg:w-[80vw] mx-auto px-6 py-12 md:py-32">
 		<!-- Hero Section -->
 		<section
-			class="max-w-xl mb-32 space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-1000"
+			class="max-w-xl mb-16 md:mb-32 space-y-6 md:space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-1000"
 		>
 			<div class="space-y-4">
 				<h1
@@ -142,14 +144,67 @@ const projects = [
 			</div>
 		</section>
 
+		<!-- Search and Filter -->
+		<section class="mb-8 md:mb-12 space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-200">
+			<div class="flex flex-col md:flex-row gap-4 justify-between items-start md:items-center">
+				<div class="relative w-full flex-1">
+					<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 w-5 h-5"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+					<input type="text" id="search-input" placeholder="Search projects..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 text-zinc-900 dark:text-white focus:outline-none focus:border-zinc-300 dark:focus:border-zinc-700 transition-all shadow-sm" />
+				</div>
+				
+				<div class="flex flex-row gap-2 w-full md:w-auto shrink-0 z-10">
+					<!-- Category Filter -->
+					<div class="relative w-1/2 md:w-48" id="filter-dropdown-container">
+						<button id="filter-dropdown-btn" class="w-full flex items-center justify-between px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 text-zinc-900 dark:text-white text-sm font-medium shadow-sm transition-all hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
+							<span id="filter-dropdown-label" class="truncate">All Categories</span>
+							<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-zinc-500 transition-transform duration-200 shrink-0" id="filter-dropdown-icon"><path d="m6 9 6 6 6-6"/></svg>
+						</button>
+						
+						<div id="filter-dropdown-menu" class="absolute z-20 w-full mt-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-lg opacity-0 invisible transition-all duration-200 translate-y-[-10px]">
+							<div class="p-1 flex flex-col gap-1 max-h-60 overflow-y-auto">
+								{allTags.map(tag => (
+									<button 
+										class={`filter-btn text-left px-3 py-2 rounded-lg text-sm font-medium transition-all w-full text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white ${tag === 'All' ? 'bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-white' : ''}`}
+										data-filter={tag.toLowerCase()}
+									>
+										{tag}
+									</button>
+								))}
+							</div>
+						</div>
+					</div>
+
+					<!-- Pricing Filter -->
+					<div class="relative w-1/2 md:w-40" id="pricing-dropdown-container">
+						<button id="pricing-dropdown-btn" class="w-full flex items-center justify-between px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 text-zinc-900 dark:text-white text-sm font-medium shadow-sm transition-all hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
+							<span id="pricing-dropdown-label">All Prices</span>
+							<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-zinc-500 transition-transform duration-200 shrink-0" id="pricing-dropdown-icon"><path d="m6 9 6 6 6-6"/></svg>
+						</button>
+						<div id="pricing-dropdown-menu" class="absolute z-20 w-full mt-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-lg opacity-0 invisible transition-all duration-200 translate-y-[-10px]">
+							<div class="p-1 flex flex-col gap-1 max-h-60 overflow-y-auto">
+								<button class="pricing-btn text-left px-3 py-2 rounded-lg text-sm font-medium transition-all w-full text-zinc-900 dark:text-white bg-zinc-100 dark:bg-zinc-800" data-pricing="all">All Prices</button>
+								<button class="pricing-btn text-left px-3 py-2 rounded-lg text-sm font-medium transition-all w-full text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white" data-pricing="free">Free</button>
+								<button class="pricing-btn text-left px-3 py-2 rounded-lg text-sm font-medium transition-all w-full text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white" data-pricing="paid">Paid</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
 		<!-- Templates Grid -->
-		<section class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16">
+		<section id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10 md:gap-y-16">
 			{projects.map((project) => <ProjectCard {...project} />)}
 		</section>
 
+		<!-- Empty State -->
+		<div id="empty-state" class="hidden py-24 text-center">
+			<p class="text-zinc-500 dark:text-zinc-400 text-lg">No projects found matching your criteria.</p>
+		</div>
+
 		<!-- Footer -->
 		<footer
-			class="mt-32 pt-12 border-t border-zinc-100 dark:border-zinc-800 flex justify-between items-center text-sm text-zinc-500"
+			class="mt-16 md:mt-32 pt-8 md:pt-12 border-t border-zinc-100 dark:border-zinc-800 flex flex-col md:flex-row gap-4 justify-between items-center md:items-start text-sm text-zinc-500 text-center md:text-left"
 		>
 			<p>&copy; {new Date().getFullYear()} Frame. All rights reserved.</p>
 			<p>Built with Astro & Tailwind</p>
@@ -266,6 +321,184 @@ const projects = [
 
 		observer.observe(heroTitle);
 	}
+
+	// Search and Filter Logic
+	const searchInput = document.getElementById("search-input");
+	const filterButtons = document.querySelectorAll(".filter-btn");
+	const pricingButtons = document.querySelectorAll(".pricing-btn");
+	const projectCards = document.querySelectorAll(".project-card");
+	const emptyState = document.getElementById("empty-state");
+	const projectsGrid = document.getElementById("projects-grid");
+
+	let currentSearch = "";
+	let currentFilter = "all";
+	let currentPricing = "all";
+
+	function filterProjects() {
+		let visibleCount = 0;
+
+		projectCards.forEach((card) => {
+			const title = card.getAttribute("data-title") || "";
+			const desc = card.getAttribute("data-description") || "";
+			const tags = card.getAttribute("data-tags") || "";
+			const price = card.getAttribute("data-price") || "";
+
+			const matchesSearch = title.includes(currentSearch) || desc.includes(currentSearch) || tags.includes(currentSearch);
+			const matchesFilter = currentFilter === "all" || tags.split(',').includes(currentFilter);
+			
+			let matchesPricing = true;
+			if (currentPricing === "free") {
+				matchesPricing = price === "free";
+			} else if (currentPricing === "paid") {
+				matchesPricing = price !== "free" && price !== "";
+			}
+
+			if (matchesSearch && matchesFilter && matchesPricing) {
+				card.classList.remove("hidden");
+				visibleCount++;
+			} else {
+				card.classList.add("hidden");
+			}
+		});
+
+		if (emptyState && projectsGrid) {
+			if (visibleCount === 0) {
+				emptyState.classList.remove("hidden");
+				projectsGrid.classList.add("hidden");
+			} else {
+				emptyState.classList.add("hidden");
+				projectsGrid.classList.remove("hidden");
+			}
+		}
+	}
+
+	if (searchInput) {
+		searchInput.addEventListener("input", (e) => {
+			currentSearch = e.target.value.toLowerCase();
+			filterProjects();
+		});
+	}
+
+	// Dropdown Logic
+	const dropdownBtn = document.getElementById("filter-dropdown-btn");
+	const dropdownMenu = document.getElementById("filter-dropdown-menu");
+	const dropdownIcon = document.getElementById("filter-dropdown-icon");
+	const dropdownLabel = document.getElementById("filter-dropdown-label");
+	
+	const pricingBtn = document.getElementById("pricing-dropdown-btn");
+	const pricingMenu = document.getElementById("pricing-dropdown-menu");
+	const pricingIcon = document.getElementById("pricing-dropdown-icon");
+	const pricingLabel = document.getElementById("pricing-dropdown-label");
+
+	let dropdownOpen = false;
+	let pricingOpen = false;
+
+	if (dropdownBtn && dropdownMenu && dropdownIcon) {
+		dropdownBtn.addEventListener("click", (e) => {
+			e.stopPropagation();
+			dropdownOpen = !dropdownOpen;
+			
+			// Close pricing
+			if (pricingOpen && pricingMenu && pricingIcon) {
+				pricingOpen = false;
+				pricingMenu.classList.add("opacity-0", "invisible", "translate-y-[-10px]");
+				pricingIcon.style.transform = "rotate(0deg)";
+			}
+
+			if (dropdownOpen) {
+				dropdownMenu.classList.remove("opacity-0", "invisible", "translate-y-[-10px]");
+				dropdownIcon.style.transform = "rotate(180deg)";
+			} else {
+				dropdownMenu.classList.add("opacity-0", "invisible", "translate-y-[-10px]");
+				dropdownIcon.style.transform = "rotate(0deg)";
+			}
+		});
+	}
+
+	if (pricingBtn && pricingMenu && pricingIcon) {
+		pricingBtn.addEventListener("click", (e) => {
+			e.stopPropagation();
+			pricingOpen = !pricingOpen;
+			
+			// Close filter
+			if (dropdownOpen && dropdownMenu && dropdownIcon) {
+				dropdownOpen = false;
+				dropdownMenu.classList.add("opacity-0", "invisible", "translate-y-[-10px]");
+				dropdownIcon.style.transform = "rotate(0deg)";
+			}
+
+			if (pricingOpen) {
+				pricingMenu.classList.remove("opacity-0", "invisible", "translate-y-[-10px]");
+				pricingIcon.style.transform = "rotate(180deg)";
+			} else {
+				pricingMenu.classList.add("opacity-0", "invisible", "translate-y-[-10px]");
+				pricingIcon.style.transform = "rotate(0deg)";
+			}
+		});
+	}
+
+	document.addEventListener("click", () => {
+		if (dropdownOpen && dropdownMenu && dropdownIcon) {
+			dropdownOpen = false;
+			dropdownMenu.classList.add("opacity-0", "invisible", "translate-y-[-10px]");
+			dropdownIcon.style.transform = "rotate(0deg)";
+		}
+		if (pricingOpen && pricingMenu && pricingIcon) {
+			pricingOpen = false;
+			pricingMenu.classList.add("opacity-0", "invisible", "translate-y-[-10px]");
+			pricingIcon.style.transform = "rotate(0deg)";
+		}
+	});
+
+	filterButtons.forEach(btn => {
+		btn.addEventListener("click", (e) => {
+			e.stopPropagation();
+			
+			if (dropdownLabel) {
+				const text = btn.textContent ? btn.textContent.trim() : "";
+				dropdownLabel.textContent = text === "All" ? "All Categories" : text;
+			}
+			
+			if (dropdownOpen && dropdownMenu && dropdownIcon) {
+				dropdownOpen = false;
+				dropdownMenu.classList.add("opacity-0", "invisible", "translate-y-[-10px]");
+				dropdownIcon.style.transform = "rotate(0deg)";
+			}
+
+			filterButtons.forEach(b => {
+				b.classList.remove("bg-zinc-100", "dark:bg-zinc-800", "text-zinc-900", "dark:text-white");
+			});
+			btn.classList.add("bg-zinc-100", "dark:bg-zinc-800", "text-zinc-900", "dark:text-white");
+
+			currentFilter = btn.getAttribute("data-filter") || "all";
+			filterProjects();
+		});
+	});
+
+	pricingButtons.forEach(btn => {
+		btn.addEventListener("click", (e) => {
+			e.stopPropagation();
+			
+			if (pricingLabel) {
+				const text = btn.textContent ? btn.textContent.trim() : "";
+				pricingLabel.textContent = text;
+			}
+			
+			if (pricingOpen && pricingMenu && pricingIcon) {
+				pricingOpen = false;
+				pricingMenu.classList.add("opacity-0", "invisible", "translate-y-[-10px]");
+				pricingIcon.style.transform = "rotate(0deg)";
+			}
+
+			pricingButtons.forEach(b => {
+				b.classList.remove("bg-zinc-100", "dark:bg-zinc-800", "text-zinc-900", "dark:text-white");
+			});
+			btn.classList.add("bg-zinc-100", "dark:bg-zinc-800", "text-zinc-900", "dark:text-white");
+
+			currentPricing = btn.getAttribute("data-pricing") || "all";
+			filterProjects();
+		});
+	});
 </script>
 
 <style>
